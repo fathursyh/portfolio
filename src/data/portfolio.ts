@@ -8,6 +8,7 @@ import cyberImg from "@/assets/projects/cyber/iso.jpg";
 import vueCert from "@/assets/certificates/vue-certificate.jpg";
 import reactCert from "@/assets/certificates/react-certificate.jpg";
 import ibmCert from "@/assets/certificates/ibm-certificate.jpg";
+import isoTraining from "@/assets/certificates/iso.jpg";
 
 export interface NavLink {
   label: string;
@@ -338,6 +339,20 @@ export const portfolioData = {
         image: {
           src: reactCert,
           alt: "React certificate",
+        },
+      },
+      {
+        slug: "iso-certificate",
+        title: "ISO Training",
+        issuer: "Premysis",
+        date: "2026",
+        summary:
+          "Participation of ISO 9001, 14001, and 45001 training.",
+        skills: ["Working Quality", "Product"],
+        credentialUrl: "",
+        image: {
+          src: isoTraining,
+          alt: "ISO Training",
         },
       },
       {
