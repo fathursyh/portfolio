@@ -1,5 +1,6 @@
 ---
 import AboutExperience from '@/components/react/about-experience';
+import Books from '@/components/books.astro';
 import Certificates from '@/components/certificates.astro';
 import FaqSection from '@/components/react/faq';
 import Footer from '@/components/react/footer';
@@ -39,6 +40,7 @@ const featuredProjectImages: Record<string, GetImageResult> = Object.fromEntries
 		<Hero client:load ava={optimizedAva} projectImages={featuredProjectImages} />
 		<AboutExperience />
 		<Certificates />
+		<Books />
 		<!-- <LatestArticles /> -->
 		<Testimonials client:idle />
 		<FaqSection client:visible />

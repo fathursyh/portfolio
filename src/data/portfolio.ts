@@ -70,6 +70,14 @@ export interface CertificateItem {
   };
 }
 
+export interface BookItem {
+  title: string;
+  author: string;
+  publisher: string;
+  totalPages: number;
+  status: string;
+}
+
 export interface ExperienceItem {
   period: string;
   role: string;
@@ -370,6 +378,35 @@ export const portfolioData = {
         },
       },
     ] as CertificateItem[],
+  },
+
+  books: {
+    title: "Books",
+    description:
+      "Books I have finished reading and what I am currently reading.",
+    items: [
+      {
+        title: "Javascript For Beginners",
+        author: "Stephen Blumenthal",
+        publisher: "Self Distribution",
+        totalPages: 155,
+        status: "Done",
+      },
+      {
+        title: "The Joy of PHP",
+        author: "Alan Forbes",
+        publisher: "amazon.com",
+        totalPages: 128,
+        status: "Done",
+      },
+      {
+        title: "Clean Code",
+        author: "Robert C. Martin",
+        publisher: "Prentice Hall",
+        totalPages: 462,
+        status: "Chapter 2",
+      },
+    ] satisfies BookItem[],
   },
 
   about: {
