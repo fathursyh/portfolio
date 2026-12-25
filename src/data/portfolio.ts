@@ -406,6 +406,13 @@ export const portfolioData = {
         totalPages: 462,
         status: "Chapter 2",
       },
+      {
+        title: "Designing Data Intensive Applications",
+        author: "Martin Klepmann",
+        publisher: "O’Reilly Media, Inc.",
+        totalPages: 613,
+        status: "Chapter 1",
+      },
     ] satisfies BookItem[],
   },
 
