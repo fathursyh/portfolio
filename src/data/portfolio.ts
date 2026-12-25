@@ -413,6 +413,13 @@ export const portfolioData = {
         totalPages: 613,
         status: "Chapter 1",
       },
+      {
+        title: "The Charismatic Leader",
+        author: "John C. Maxwell",
+        publisher: "HarperCollins Focus LLC.",
+        totalPages: 178,
+        status: "Done",
+      },
     ] satisfies BookItem[],
   },
 
