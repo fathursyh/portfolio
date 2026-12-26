@@ -78,6 +78,10 @@ export interface BookItem {
   status: string;
 }
 
+export function isBookDone(status: string): boolean {
+  return status.trim().toLowerCase() === "done";
+}
+
 export interface ExperienceItem {
   period: string;
   role: string;
@@ -418,6 +422,13 @@ export const portfolioData = {
         author: "John C. Maxwell",
         publisher: "HarperCollins Focus LLC.",
         totalPages: 178,
+        status: "Done",
+      },
+      {
+        title: "The Secret To Pleasant Talkers",
+        author: "Oh Su Hyang",
+        publisher: "Bhuana Ilmu Populer",
+        totalPages: 167,
         status: "Done",
       },
     ] satisfies BookItem[],

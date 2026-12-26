@@ -1,8 +1,13 @@
 ---
-import { Image } from "astro:assets";
+import CertificateCard from "@/components/certificate-card.astro";
+import { buttonVariants } from "@/components/ui/button";
 import { portfolioData } from "@/data/portfolio";
+import { cn, withBase } from "@/lib/utils";
 
 const { certificates } = portfolioData;
+const previewLimit = 4;
+const previewCertificates = certificates.items.slice(0, previewLimit);
+const hasMore = certificates.items.length > previewLimit;
 ---
 
 <section
@@ -10,73 +15,51 @@ const { certificates } = portfolioData;
   tabindex="-1"
   class="pb-16 sm:pb-24 focus-visible:outline-none"
 >
-  <div class="mb-6">
-    <h2 class="text-xl lg:text-2xl font-medium tracking-tight text-foreground">
-      {certificates.title}
-    </h2>
-    <p class="mt-2 text-sm text-muted-foreground">
-      {certificates.description}
-    </p>
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-xl lg:text-2xl font-medium tracking-tight text-foreground">
+        {certificates.title}
+      </h2>
+      <p class="mt-2 text-sm text-muted-foreground">
+        {certificates.description}
+      </p>
+    </div>
+
+    <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 text-xs font-medium text-foreground">
+      <span aria-hidden="true" class="size-1.5 rounded-full bg-violet-500" />
+      <span class="tabular-nums">{certificates.items.length}</span>
+      <span class="font-normal text-muted-foreground">Total</span>
+    </span>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-    {
-      certificates.items.map((cert) => (
-        <article class="group flex flex-col overflow-hidden rounded-xl border border-border/60 bg-muted/30 transition-colors hover:border-border">
-          <Image
-            src={cert.image.src}
-            alt={cert.image.alt}
-            width={640}
-            format="avif"
-            loading="lazy"
-            class="w-full aspect-[4/3] object-cover border-b border-border/50 bg-muted"
-          />
-
-          <div class="flex flex-1 flex-col p-4 sm:p-5">
-            <header class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background px-2.5 py-0.5 font-medium text-foreground">
-                <span
-                  aria-hidden="true"
-                  class="size-1.5 rounded-full bg-violet-500"
-                />
-                {cert.issuer}
-              </span>
-              <span class="tabular-nums">{cert.date}</span>
-            </header>
-
-            <h3 class="mt-3 text-base font-semibold tracking-tight text-foreground text-pretty">
-              {cert.title}
-            </h3>
-
-            <p class="mt-1.5 text-sm text-muted-foreground leading-relaxed">
-              {cert.summary}
-            </p>
-
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              {cert.skills.map((skill) => (
-                <span class="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                  {skill}
-                </span>
-              ))}
-            </div>
-
-            {cert.credentialUrl && (
-              <footer class="mt-auto pt-4">
-                <a
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-xs"
-                >
-                  View credential
-                  <span class="sr-only"> for {cert.title}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </footer>
-            )}
-          </div>
-        </article>
-      ))
-    }
+    {previewCertificates.map((cert) => <CertificateCard cert={cert} />)}
   </div>
+
+  {
+    hasMore && (
+      <div class="mt-8 flex justify-center">
+        <a
+          href={withBase("/certificates")}
+          class={cn(buttonVariants({ variant: "outline", size: "default" }), "group rounded-md px-4")}
+        >
+          <span>More Certificates</span>
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-4 motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-x-0.5"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    )
+  }
 </section>

@@ -1,11 +1,16 @@
 ---
-import { portfolioData } from "@/data/portfolio";
+import BookCard from "@/components/book-card.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { isBookDone, portfolioData } from "@/data/portfolio";
+import { cn, withBase } from "@/lib/utils";
 
 const { books } = portfolioData;
+const readingBooks = books.items.filter((book) => !isBookDone(book.status));
+const doneBooks = books.items.filter((book) => isBookDone(book.status));
 
-const isBookDone = (status: string) => status.trim().toLowerCase() === "done";
-const doneCount = books.items.filter((book) => isBookDone(book.status)).length;
-const readingCount = books.items.length - doneCount;
+const previewLimit = 6;
+const previewBooks = [...readingBooks, ...doneBooks].slice(0, previewLimit);
+const hasMore = books.items.length > previewLimit;
 ---
 
 <section
@@ -26,14 +31,14 @@ const readingCount = books.items.length - doneCount;
     <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
       <span class="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 font-medium text-foreground">
         <span aria-hidden="true" class="size-1.5 rounded-full bg-emerald-500" />
-        <span class="tabular-nums">{doneCount}</span>
+        <span class="tabular-nums">{doneBooks.length}</span>
         <span class="font-normal text-muted-foreground">Done</span>
       </span>
       {
-        readingCount > 0 && (
+        readingBooks.length > 0 && (
           <span class="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 font-medium text-foreground">
             <span aria-hidden="true" class="size-1.5 rounded-full bg-amber-500" />
-            <span class="tabular-nums">{readingCount}</span>
+            <span class="tabular-nums">{readingBooks.length}</span>
             <span class="font-normal text-muted-foreground">Reading</span>
           </span>
         )
@@ -42,52 +47,33 @@ const readingCount = books.items.length - doneCount;
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-    {
-      books.items.map((book) => {
-        const done = isBookDone(book.status);
-
-        return (
-          <article class="group flex flex-col rounded-xl border border-border/60 bg-muted/30 p-4 sm:p-5 transition-colors hover:border-border">
-            <header class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background px-2.5 py-0.5 font-medium text-foreground">
-                {done ? (
-                  <span
-                    aria-hidden="true"
-                    class="size-1.5 shrink-0 rounded-full bg-emerald-500"
-                  />
-                ) : (
-                  <span aria-hidden="true" class="relative flex size-1.5 shrink-0">
-                    <span class="absolute inline-flex size-full motion-safe:animate-ping rounded-full bg-amber-500 opacity-75" />
-                    <span class="relative inline-flex size-1.5 rounded-full bg-amber-500" />
-                  </span>
-                )}
-                {book.status}
-              </span>
-              <span class="tabular-nums">{book.totalPages} pages</span>
-            </header>
-
-            <h3 class="mt-3.5 text-base font-semibold tracking-tight text-foreground text-pretty">
-              {book.title}
-            </h3>
-
-            <p class="mt-1 text-sm text-muted-foreground">
-              by {book.author}
-            </p>
-
-            <dl class="mt-auto pt-4 text-xs">
-              <div class="flex items-baseline justify-between gap-3 border-t border-border/50 pt-3">
-                <dt class="shrink-0 text-muted-foreground">Publisher</dt>
-                <dd
-                  class="truncate text-right font-medium text-foreground/90"
-                  title={book.publisher}
-                >
-                  {book.publisher}
-                </dd>
-              </div>
-            </dl>
-          </article>
-        );
-      })
-    }
+    {previewBooks.map((book) => <BookCard book={book} />)}
   </div>
+
+  {
+    hasMore && (
+      <div class="mt-8 flex justify-center">
+        <a
+          href={withBase("/books")}
+          class={cn(buttonVariants({ variant: "outline", size: "default" }), "group rounded-md px-4")}
+        >
+          <span>More Books</span>
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-4 motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-x-0.5"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    )
+  }
 </section>

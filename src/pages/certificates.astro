@@ -1,0 +1,71 @@
+---
+import CertificateCard from "@/components/certificate-card.astro";
+import Footer from "@/components/react/footer";
+import Navbar from "@/components/react/navbar";
+import { portfolioData } from "@/data/portfolio";
+import Layout from "@/layouts/Layout.astro";
+import { withBase } from "@/lib/utils";
+
+const { certificates } = portfolioData;
+
+const issuerCounts = Array.from(
+  certificates.items.reduce((acc, cert) => {
+    acc.set(cert.issuer, (acc.get(cert.issuer) ?? 0) + 1);
+    return acc;
+  }, new Map<string, number>())
+);
+---
+
+<Layout description={certificates.description}>
+  <Navbar client:idle currentPath="/certificates" />
+
+  <main class="flex-1 py-16 sm:py-24">
+    <!-- Page Header -->
+    <header class="pb-10 sm:pb-12 border-b border-border/70">
+      <a
+        href={withBase("/")}
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <span aria-hidden="true">←</span>
+        Back to Home
+      </a>
+
+      <h1 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground text-pretty">
+        {certificates.title}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base text-muted-foreground leading-relaxed text-balance">
+        {certificates.description}
+      </p>
+
+      <!-- Summary Pills -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full border border-border/70 bg-muted/40 px-3 py-1.5 text-xs font-medium text-foreground">
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-violet-500" />
+          <span>All Certificates</span>
+          <span class="text-muted-foreground tabular-nums">
+            ({certificates.items.length})
+          </span>
+        </span>
+
+        {
+          issuerCounts.map(([issuer, count]) => (
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background px-3 py-1.5 text-xs font-medium text-foreground">
+              <span>{issuer}</span>
+              <span class="text-muted-foreground tabular-nums">({count})</span>
+            </span>
+          ))
+        }
+      </div>
+    </header>
+
+    <!-- Certificates Grid -->
+    <section
+      aria-label="All certificates"
+      class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6"
+    >
+      {certificates.items.map((cert) => <CertificateCard cert={cert} />)}
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
