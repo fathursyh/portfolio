@@ -9,6 +9,7 @@ import vueCert from "@/assets/certificates/vue-certificate.jpg";
 import reactCert from "@/assets/certificates/react-certificate.jpg";
 import ibmCert from "@/assets/certificates/ibm-certificate.jpg";
 import isoTraining from "@/assets/certificates/iso.jpg";
+import fullstackBootcampCert from "@/assets/certificates/fullstack-bootcamp-certificate.jpg";
 
 export interface NavLink {
   label: string;
@@ -379,6 +380,20 @@ export const portfolioData = {
         image: {
           src: ibmCert,
           alt: "IBM certificate",
+        },
+      },
+      {
+        slug: "fullstack-bootcamp-certificate",
+        title: "The Complete Full-Stack Web Development Bootcamp",
+        issuer: "Udemy",
+        date: "2023",
+        summary:
+          "Completed the full-stack web development bootcamp covering front-end and back-end development fundamentals.",
+        skills: ["Full-Stack", "Web Development", "JavaScript"],
+        credentialUrl: "https://www.udemy.com/certificate/UC-3a7912d1-379a-446e-8333-e167329fccfd",
+        image: {
+          src: fullstackBootcampCert,
+          alt: "The Complete Full-Stack Web Development Bootcamp certificate",
         },
       },
     ] as CertificateItem[],
