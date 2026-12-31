@@ -44,7 +44,7 @@ export function AboutExperience() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 shrink-0 rounded-md hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="hidden sm:inline">{item.role}</span>
+                <span>{item.role}</span>
                 <span
                   className="inline-flex items-center gap-1 font-medium"
                   style={{ color: item.accentColor }}

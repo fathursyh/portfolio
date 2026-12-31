@@ -477,7 +477,7 @@ export const portfolioData = {
       },
       {
         period: "2024 - 2025",
-        role: "Software Engineer at",
+        role: "Software Developer at",
         company: "iGIS Lab Pakuan",
         url: "https://www.google.com/search?q=igis+lab+pakuan",
         accentColor: "#6366f1",
