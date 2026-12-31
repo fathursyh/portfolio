@@ -415,7 +415,7 @@ export const portfolioData = {
         author: "Martin Klepmann",
         publisher: "O’Reilly Media, Inc.",
         totalPages: 613,
-        status: "Chapter 1",
+        status: "Chapter 2",
       },
       {
         title: "The Charismatic Leader",
