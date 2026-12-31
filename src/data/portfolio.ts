@@ -469,7 +469,7 @@ export const portfolioData = {
         accentColor: "#10b981",
       },
       {
-        period: "2025 - Present",
+        period: "2025 - 2027",
         role: "Software Engineer at",
         company: "Dassa Corp.",
         url: "https://www.sakala.cloud",
